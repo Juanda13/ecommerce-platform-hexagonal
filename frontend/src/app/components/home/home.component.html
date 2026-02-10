@@ -1,19 +1,108 @@
-<p>home works!</p>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/">
+      <span class="brand-dot"></span>
+      Spring eCommerce
+    </a>
 
-<table class="table">
-  <thead>
-    <tr>
-      <th scope="col">Id</th>
-      <th scope="col">Nombre</th>
-      <th scope="col">Precio</th>
-      <th scope="col">Handle</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr *ngFor="let p of products">
-      <th scope="row">{{p.id}}</th>
-      <td>{{p.name}}</td>
-      <td>{{p.price}}</td>
-    </tr>
-  </tbody>
-</table>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <form class="d-flex ms-lg-3 my-3 my-lg-0 search-wrap" role="search">
+        <input class="form-control me-2" type="search" placeholder="Buscar productos..." />
+        <button class="btn btn-soft" type="submit">
+          <i class="bi bi-search me-1"></i> Buscar
+        </button>
+      </form>
+
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/carrito">
+            <i class="bi bi-cart3 me-1"></i> Carrito
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="btn btn-primary-pro px-3 py-2" routerLink="/login">
+            <i class="bi bi-person-circle me-1"></i> Iniciar sesión
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="container mt-3">
+  <div class="hero">
+    <h1>Bienvenido a Spring eCommerce</h1>
+    <p>Tu tienda moderna de productos en línea. Busca, explora y compra en segundos.</p>
+  </div>
+</section>
+
+<!-- Products -->
+<section class="container mt-4">
+  <!-- Section header -->
+  <div class="section-head mb-3">
+    <div>
+      <h2 class="section-title m-0">Productos destacados</h2>
+      <p class="section-sub m-0">
+        Explora lo más nuevo. {{ products?.length || 0 }} productos disponibles.
+      </p>
+    </div>
+
+    <div class="section-actions">
+      <div class="dropdown">
+        <button class="btn btn-soft dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="bi bi-sort-down me-1"></i> Ordenar
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="#">Más recientes</a></li>
+          <li><a class="dropdown-item" href="#">Precio: menor a mayor</a></li>
+          <li><a class="dropdown-item" href="#">Precio: mayor a menor</a></li>
+        </ul>
+      </div>
+
+      <button class="btn btn-soft" type="button">
+        <i class="bi bi-funnel me-1"></i> Filtrar
+      </button>
+    </div>
+  </div>
+
+  <!-- Grid -->
+  <div class="row g-3">
+    <div *ngFor="let p of products" class="col-12 col-sm-6 col-md-4 col-lg-3">
+      <div class="product-card">
+        <div class="product-thumb">
+          <i class="bi bi-image"></i>
+        </div>
+
+        <div class="product-body">
+          <h3 class="product-name">{{ p.name }}</h3>
+
+          <div class="d-flex justify-content-between align-items-center mt-2">
+            <div class="price">{{ p.price | currency:'USD' }}</div>
+            <span class="chip">
+              <i class="bi bi-stars me-1"></i> Nuevo
+            </span>
+          </div>
+
+          <div class="d-grid mt-3">
+            <button class="btn btn-primary-pro" type="button">
+              <i class="bi bi-eye me-1"></i> Ver producto
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p class="m-0">&copy; Spring eCommerce 2026</p>
+  </div>
+</footer>
