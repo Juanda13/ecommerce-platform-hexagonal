@@ -76,7 +76,10 @@
     <div *ngFor="let p of products" class="col-12 col-sm-6 col-md-4 col-lg-3">
       <div class="product-card">
         <div class="product-thumb">
-          <i class="bi bi-image"></i>
+          <img *ngIf="p.urlImage; else noImage" [src]="p.urlImage" [alt]="p.name"/>
+          <ng-template #noImage>
+            <i class="bi bi-image"></i>
+          </ng-template>
         </div>
 
         <div class="product-body">
