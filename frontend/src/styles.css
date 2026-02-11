@@ -1,1 +1,190 @@
-/* You can add global styles to this file, and also import other style files */
+/* =========================================================
+    GLOBAL THEME (tokens + base)
+   ========================================================= */
+
+:root{
+  /* Colors */
+    --bg: #0b1220;
+    --surface: #0f172a;
+    --text: #e5e7eb;
+    --muted: #a7b0c0;
+
+    --primary: #22c55e;
+    --primary-2: #16a34a;
+    --accent: #60a5fa;
+
+  /* Effects */
+    --shadow-sm: 0 6px 18px rgba(0,0,0,.25);
+    --shadow-md: 0 14px 40px rgba(0,0,0,.35);
+
+  /* Shape */
+    --radius: 16px;
+}
+
+*{ box-sizing: border-box; }
+
+body{
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+    padding-top: 84px; /* espacio para navbar fijo */
+    background:
+            radial-gradient(1200px 600px at 20% 0%, rgba(96,165,250,.18), transparent 55%),
+            radial-gradient(900px 500px at 80% 10%, rgba(34,197,94,.16), transparent 55%),
+            #070b14;
+    color: var(--text);
+}
+
+/* =========================================================
+    NAVBAR
+   ========================================================= */
+
+.navbar{
+    background: rgba(15, 23, 42, .78);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+/* Brand */
+.navbar .navbar-brand{
+    font-weight: 800;
+    color: var(--text);
+    position: relative;
+    transition: opacity .2s ease;
+}
+
+/* Evita que Bootstrap cambie el color en hover/focus */
+.navbar .navbar-brand,
+.navbar .navbar-brand:hover,
+.navbar .navbar-brand:focus{
+    color: var(--text) !important;
+    text-decoration: none;
+}
+
+/* Hover premium del brand (underline animado) */
+.navbar .navbar-brand:hover{ opacity: .9; }
+
+.navbar .navbar-brand::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transition: width .25s ease;
+    border-radius: 999px;
+}
+
+.navbar .navbar-brand:hover::after{ width: 100%; }
+
+/* Links */
+.navbar .nav-link{
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.navbar .nav-link:hover{ color: var(--text); }
+
+/* Search input */
+.navbar .form-control{
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.10); /* ✅ corregido */
+    color: var(--text);
+    border-radius: 999px;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.navbar .form-control::placeholder{
+    color: rgba(229,231,235,.6);
+}
+
+.navbar .form-control:focus{
+    border-color: rgba(96,165,250,.45);
+    box-shadow: 0 0 0 .25rem rgba(96,165,250,.15);
+    background: rgba(255,255,255,.10);
+}
+
+/* Íconos (micro detalle) */
+.navbar .bi{
+    transition: transform .15s ease, opacity .15s ease;
+}
+
+.navbar a:hover .bi{
+    transform: translateY(-1px);
+    opacity: .9;
+}
+
+/* =========================================================
+    BUTTONS (reutilizables)
+   ========================================================= */
+
+.btn-soft{
+    background: rgba(34,197,94,.12);
+    border: 1px solid rgba(34,197,94,.30);
+    color: var(--text);
+    border-radius: 999px;
+    font-weight: 700;
+    transition: background .15s ease, border-color .15s ease;
+}
+
+.btn-soft:hover{
+    background: rgba(34,197,94,.18);
+    border-color: rgba(34,197,94,.45);
+}
+
+/* Botón principal con micro-interacción */
+.btn-primary-pro{
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    border: none;
+    color: #07110b;
+    font-weight: 800;
+    border-radius: 12px;
+    box-shadow: 0 10px 24px rgba(34,197,94,.22);
+    transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+
+.btn-primary-pro:hover{
+    transform: translateY(-1px);
+    box-shadow: 0 14px 34px rgba(34,197,94,.32);
+    filter: brightness(1.08);
+}
+
+.btn-primary-pro:active{
+    transform: translateY(0);
+    box-shadow: 0 8px 18px rgba(34,197,94,.22);
+}
+
+/* =========================================================
+    FOOTER
+   ========================================================= */
+
+footer{
+    margin-top: 48px;
+    padding: 28px 0;
+    border-top: 1px solid rgba(255,255,255,.08);
+    background: rgba(15, 23, 42, .65);
+    color: rgba(229,231,235,.7);
+    text-align: center;
+}
+
+/* =========================================================
+    UTILITIES (pequeñas clases de apoyo)
+   ========================================================= */
+
+.brand-dot{
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--primary);
+    display: inline-block;
+}
+
+/* wrapper del search en navbar */
+.search-wrap{
+    max-width: 560px;
+    width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 576px){
+    body{ padding-top: 92px; }
+}
